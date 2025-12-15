@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+
+    <a href="{% url 'admin-index' %}">Dashboard</a>
+    <a href="{% url 'admin-user' %}">Users</a>
+    <a href="{% url 'admin-view-complaints' %}">Complaints</a>
+    <a href="{% url 'home' %}">User Page</a>
+    <a href="{% url 'admin-logout' %}" style="margin-top:20px; font-size: 19px; color:#fff; font-weight:700;">Logout</a>
+</div>
+
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="topbar">Complaint Management System</div>
+    <div class="table-container" style="margin-left: 250px;">
+    {% block 'content' %}
+
+    {% endblock %}
+    </div>
+</div>
+</body>
+</html>
+</body>
+</html>

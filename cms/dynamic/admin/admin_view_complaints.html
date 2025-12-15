@@ -1,0 +1,73 @@
+{% extends 'admin/admin_base.html' %}
+{% block 'content' %}
+<title>CMS - Admin View Complaints</title>
+<style>
+    #h1{
+        font-weight: 900;
+        font-size: 35px;
+        margin-left: 50px;
+    }
+    .button{
+        border: 1px solid #2563eb;
+        background-color: #c1d0ed;
+        color: black;
+        padding: 4px 20px;
+        border-radius: 20px;
+    }
+    .button:hover{
+        background-color: #9ab3ed;
+    }
+    td{
+        text-align: center;
+    }
+    th{
+        text-align: center;
+    }
+    h3{
+        color: #2563eb;
+    }
+</style>
+<h1 id="h1">Complaints</h1>
+<div>
+    <h3>{{success}}</h3>
+    <h3>{{failed}}</h3>
+</div>
+<table>
+    <thead>
+        <th>User ID</th>
+        <th>Complaint Subject</th>
+        <th>Complaint Details</th>
+        <th>Complaint Status</th>
+        <th>Update</th>
+    </thead>
+    {% for i in complaint %}
+    <tbody>
+        <tr>
+            <td>{{i.user.id}}
+                <span><a href="{% url 'admin-view-user' i.user.id %}"><button class="button" style="margin-left: 30px;">User</button></a></span>
+            </td>
+            <td>{{i.complaint_subject}}</td>
+            <td><a href="{% url 'admin-complaint-details' i.id %}"><button class="button">View</button></a></td>
+            <td>
+                <form action="{% url 'admin-update-status' i.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="radio-group">
+                        <select name="status" class="button">
+                            <option value="">{{i.complaint_status}}</option>
+                            <option value="Submitted">Submitted</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+            </td>
+            <td>
+                    <button type="submit" class="button">Update</button>
+                </form> 
+            </td>
+        </tr>
+    </tbody>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'user_base.html' %}
+{% load static %}
+{% block 'content' %}
+{% block 'style' %}
+<style>
+
+    #h1{
+        font-weight: 800;
+        font-size: 35px;
+        color: #2563eb;
+    }
+</style>
+{% endblock %}
+<title>CMS - Register Complaint</title>
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <div class="auth-container">
+        <div class="auth-card" 
+        style="max-width: 1000px;">
+            <div class="auth-header">
+                <h1 id="h1">Register Complaint</h1>
+            </div>
+            
+            <form action="#" method="POST" class="auth-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="" class="form-label" style="font-size: 16px;">
+                        Subject of Complaint
+                    </label>
+                    <input 
+                        type="text" 
+                        id="fullname" 
+                        name="sub"
+                        class="form-input" 
+                        placeholder="Enter your complaint subject"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="" class="form-label" style="font-size: 16px;">
+                        Tell about the complaint
+                    </label>
+                    <textarea
+                    name="des" 
+                    id="text"
+                    class="form-input" 
+                    required
+                    style="padding-top: 10px; padding-bottom: 100px;"
+                    >
+                </textarea>
+                <h5 style="color: rgb(162, 157, 157);">Tell more details about your complaint</h5>
+
+                </div>
+                
+                <div class="form-group">
+                    <label for="" class="form-label" style="font-size: 16px;">
+                        Images or documents
+                    </label>
+                    <input 
+                        type="file"
+                        id="phone" 
+                        name="doc" 
+                        class="form-input" 
+                    >
+                    <h5 style="color: rgb(162, 157, 157);">Upload images or documents related to your complaint</h5>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Upload
+                </button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

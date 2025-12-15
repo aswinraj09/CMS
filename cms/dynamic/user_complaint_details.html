@@ -1,0 +1,124 @@
+{% extends 'user_base.html' %}
+{% block 'content' %}
+<style>
+    #outer{
+        box-shadow: 0 3px 18px rgba(0, 0, 0, 0.1);
+        width: 800px;
+        margin: 100px 0px 80px 350px;
+        padding: 20px 50px 50px 50px;
+        border-radius: 15px;
+    }
+
+    #text{
+        padding: 10px;
+        text-align: left;
+        display: block;
+        width: 700px;
+        height: 100px;
+        margin-bottom: 20px;
+        border: 2px solid #e0e8fa;
+        border-radius: 10px;
+        font-size: 15px;
+        margin-top: 5px;
+    }
+
+    #h1{
+        font-weight: 900;
+        font-size: 35px;
+        text-align: left;
+        margin-left: 50px;
+        margin-bottom: 10px;
+    }
+    #img{
+        max-height: 500px;
+        padding: 20px;
+        border: 2px solid #e0e8fa;
+        border-radius: 10px;
+        margin-bottom: 40px;
+        margin-top: 5px;
+    }
+    
+    input{
+        padding: 8px 10px;
+        width: 700px;
+        display: block;
+        margin-bottom: 20px;
+        border: 2px solid #e0e8fa;
+        border-radius: 10px;
+        font-size: 15px;
+        margin-top: 5px;
+    }
+
+    button{
+        width: 500px;
+        padding: 10px 0px; 
+        margin-left: 100px;
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+    }
+
+    label{
+        font-size: 17px;
+        font-weight: 600;
+        color: #2563eb;
+    }
+    button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    }
+</style>
+<title>CMS - Admin Complaint Details</title>
+<div id="outer">
+    <div class="auth-header">
+        <h1 id="h1">Complaint Details</h1>
+    </div>
+    {% for i in complaint %}
+    <form action="#" method="POST" class="auth-form" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="" class="form-label">
+                Subject of Complaint
+            </label>
+            <input 
+                value="{{i.complaint_subject}}"
+                type="text" 
+                id="fullname" 
+                name="sub"
+                class="form-input" 
+                readonly
+            >
+        </div>
+                
+        <div class="form-group">
+            <label for="" class="form-label">
+                Tell about the complaint
+            </label>
+            <textarea
+                name="des" 
+                id="text"
+                class="form-input" 
+                required
+                readonly>
+                {{i.complaint_details}}
+            </textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="" class="form-label">
+                        Images or documents
+                    </label>
+                    <div><img id="img" src="{{i.complaint_files.url}}" ></div>
+                </div>
+
+                <a href="{% url 'complaint-history' %}">
+                    <button type="button" class="btn-submit">
+                    Back
+                    </button>
+                </a>
+            </form>
+</div>
+            {% endfor %}
+{% endblock %}

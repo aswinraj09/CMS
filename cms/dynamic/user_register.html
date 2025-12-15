@@ -1,0 +1,139 @@
+{% extends 'user_base.html' %}
+{% block 'content' %} 
+{% load static %}
+<title>CMS - User Register</title>
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+                <h1>Create Account</h1>
+                <p>Get started with your free account</p>
+            </div>
+            
+            <form action="#" method="POST" class="auth-form">
+                {% csrf_token %}
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label for="fullname" class="form-label">
+                        <i class="bi bi-person"></i> Full Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="fullname" 
+                        name="name"
+                        class="form-input" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <p class="error-name"></p>
+                </div>
+                
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email" class="form-label">
+                        <i class="bi bi-envelope"></i> Email Address
+                    </label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <p class="error-email"></p>
+                </div>
+                
+                <!-- Phone -->
+                <div class="form-group">
+                    <label for="phone" class="form-label">
+                        <i class="bi bi-telephone"></i> Phone Number
+                    </label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        class="form-input" 
+                        placeholder="Enter your phone number"
+                        required
+                    >
+                    <p class="error-number"></p>
+                </div>
+                
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="bi bi-lock"></i> Password
+                    </label>
+                    <div class="password-field">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Create a password"
+                            required
+                        >
+                        <button type="button" class="password-toggle">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <p class="error-password"></p>
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label for="confirm-password" class="form-label">
+                        <i class="bi bi-lock-fill"></i> Confirm Password
+                    </label>
+                    <div class="password-field">
+                        <input 
+                            type="password" 
+                            id="confirm-password" 
+                            name="confirm_password" 
+                            class="form-input" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                        <button type="button" class="password-toggle">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                    <p class="error-confirm-password"></p>
+                </div>
+
+                <!-- Login error -->
+                <div style="color: #2563eb; padding-bottom: 10px;">
+                    <h4>{{emailError}}</h4>
+                    <h4>{{phoneError}}</h4>
+                </div>
+                
+                <!-- Terms -->
+                <div class="form-checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="{% url 'terms-and-conditions' %}" style="color: #2563eb;">Terms & Conditions</a></label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-person-plus"></i> Create Account
+                </button>
+                
+                <!-- Footer -->
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="{% url 'user-login' %}">Login Here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Javascript for validation -->
+    <script src="{% static 'js/register_validation.js' %}"></script>
+    
+    <!-- Navigation Script -->
+    <script src="{% static 'js/nav.js' %}"></script>
+{% endblock %}
+

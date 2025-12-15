@@ -1,0 +1,80 @@
+{% extends 'admin/admin_base.html' %}
+{% load static %}
+{% block 'content' %}
+{% block 'style' %}
+<style>
+    #text{
+        padding-top: 10px;
+    }
+
+    #h1{
+        font-weight: 900;
+        font-size: 35px;
+        text-align: left;
+        margin-left: 50px;
+    }
+    #img{
+        height: auto;
+        max-height: 500px;
+        padding: 20px;
+        border: 2px solid #e0e8fa;
+        border-radius: 10px;
+    }
+
+</style>
+{% endblock %}
+<title>CMS - Admin Complaint Details</title>
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+            <div class="auth-header">
+                <h1 id="h1">Complaint Details</h1>
+            </div>
+            {% for i in complaint %}
+            <form action="#" method="POST" class="auth-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="" class="form-label" style="font-size: 18px;">
+                        Subject of Complaint
+                    </label>
+                    <input 
+                        value="{{i.complaint_subject}}"
+                        type="text" 
+                        id="fullname" 
+                        name="sub"
+                        class="form-input" 
+                        readonly
+                        style="padding-right: 0px; width: 1110px; font-size: 16px;"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="" class="form-label" style="font-size: 18px;">
+                        Tell about the complaint
+                    </label>
+                    <textarea
+                    name="des" 
+                    id="text"
+                    class="form-input" 
+                    required
+                    readonly
+                    style="padding-top: 10px;height: 100px; padding-right: 0px; width: 1110px; font-size: 16px;"
+                    >
+                    {{i.complaint_details}}
+                </textarea>
+
+                </div>
+                
+                <div class="form-group">
+                    <label for="" class="form-label" style="font-size: 18px;">
+                        Images or documents
+                    </label>
+                    <div><img id="img" src="{{i.complaint_files.url}}" style=" padding-right: auto;"></div>
+                </div>
+
+                <a href="{% url 'admin-complaint-back' %}">
+                    <button type="button" class="btn-submit" style="width: 500px; margin-left: 320px;">
+                    Back
+                    </button>
+                </a>
+            </form>
+            {% endfor %}
+{% endblock %}

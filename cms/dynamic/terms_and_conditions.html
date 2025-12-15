@@ -1,0 +1,12 @@
+{% extends 'user_base.html' %}
+{% load static %}
+{% block 'content' %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+<title>CMS - Terms and Conditions</title>
+<section class="hero">
+        <div class="container" id="about_outer">
+            <h1>Terms & Conditions</h1>
+            <p style="max-width: 1000px; margin-top: 60px;">By using this Complaint Management System, you agree to follow all terms and rules governing its use. Users must provide accurate information, keep their account details secure, and refrain from submitting false, offensive, or misleading complaints. The system should not be misused in any way, including attempts to access unauthorized data, disrupt platform functions, or upload harmful content. All complaints submitted may be reviewed by administrators, who reserve the right to verify, reject, or remove any inappropriate or invalid entries. Personal information collected through the system is used solely for processing complaints and improving service quality, following our privacy and security guidelines. While we strive to maintain smooth and uninterrupted access, we do not guarantee continuous system availability due to possible maintenance or technical issues. Continued use of the platform indicates your acceptance of these terms and any future updates made by the administrators.</p>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'user_base.html' %}
+{% block 'content' %}
+<title>CMS - Complaint History</title>
+<style>
+h1{
+    font-weight: 900;
+    padding-left: 50px;
+    padding-bottom: 15px;
+    font-size: 41px;
+}
+#table-outer{
+    margin-top: 100px;
+    width: 850px;
+    padding: 50px 20px;
+    padding-top: 40px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    margin-left: 300px;
+    margin-bottom: 50px;
+}
+th{
+    font-size: 18px;
+    padding: 5px 55px;
+    background-color: #2563eb;
+    color: white;
+    border-radius: 5px;
+}
+td{
+    text-align: center;
+    font-weight: 600;
+    padding: 15px 0px;
+    border-bottom: 1px solid #acbde35d;
+}
+#button{
+    border: 1px solid #2563eb;
+    background-color: #c1d0ed;
+    color: black;
+    border-radius: 20px;
+    padding: 5px 30px;
+    font-weight: 600;
+}
+#button:hover{
+    background-color: #9ab3ed;
+}
+</style>
+<div id="table-outer">
+    <h1>History</h1>
+<table>
+    <thead>
+        <th>Complaint Subject</th>
+        <th>Complaint in-detail</th>
+        <th>Complaint Status</th>
+    </thead>
+    <tbody>
+        {% for i in complaint %}
+        <tr>
+            <td>{{i.complaint_subject}}</td>
+            <td><a href="{% url 'complaint-details' i.id %}"><button id="button">View</button></a></td>
+            <td>{{i.complaint_status}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

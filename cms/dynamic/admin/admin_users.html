@@ -1,0 +1,63 @@
+{% extends 'admin/admin_base.html' %}
+{% block 'content' %}
+<title>CMS - Admin Users</title>
+<style>
+    #h1{
+        font-weight: 900;
+        font-size: 35px;
+        margin-left: 50px;
+    }
+    td{
+        text-align: center;
+    }
+    th{
+        text-align: center;
+    }
+    .action_button{
+        border: 1px solid #2563eb;
+        background-color: #c1d0ed;
+        color: black;
+        border-radius: 20px;
+    }
+    .action_button:hover{
+        background-color: #9ab3ed;
+    }
+</style>
+<h1 id="h1">Users</h1>
+<table>
+    <thead>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Password</th>
+        <th>Action</th>
+    </thead>
+    <tbody>
+        {% for i in user %}
+        <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.user_name}}</td>
+            <td>{{i.user_email}}</td>
+            <td>{{i.user_number}}</td>
+            <td>{{i.user_password}}</td>
+            <td>
+                <a href="{% url 'admin-user-edit' i.id %}"><button 
+                    class="action_button"
+                    style="
+                    border: none;
+                    padding: 3px 13px;
+                    margin-right: 5px;"
+                    >Edit</button></a>
+                <a href="{% url 'admin-user-delete' i.id %}"><button
+                    class="action_button" 
+                    style="
+                    border: none;
+                    padding: 3px 15px;"
+                    >Delete</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
